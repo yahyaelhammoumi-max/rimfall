@@ -1,0 +1,31 @@
+# Rimfall: continuation file
+**Next Claude:** read this, inspect the repo, continue from "Latest progress". Improve, don't restart. Update this file with every change, in the same delivery.
+
+## Overview
+Original Norse-flavored browser action-adventure (hero Torvald Ashmane), inspired by God of War. Playable prototype. Goals: lifelike full-body movement, heavy combat, far better graphics, $0 budget.
+Play: https://yahyaelhammoumi-max.github.io/rimfall/ · Repo: github.com/yahyaelhammoumi-max/rimfall
+
+## Architecture
+Plain JavaScript, Three.js r128 (cdnjs + jsDelivr), WebGL, WebAudio. No physics library: distance/radius collision.
+- `game/index.html` markup, CSS, loader, script order
+- `game/js/00.js` embedded-model setup; `01.js` world, combat, enemies, camera, menus, `frame()`; `02.js` hero leg IK, gait, attacks, dodge, impact, settings; `03.js` surface noise, color grade, light shafts, embers
+- Later files override earlier functions (`animHero`, `attack`, `damage`)
+- Visible hero is the skinned mesh driven by `animHero` (11 bones, no feet); the older GLB rig is hidden
+- `game/sw.js` caching; `build.py` checks scripts and hashes them; `.github/workflows/deploy.yml` publishes
+
+## Working, don't break
+Combo/heavy/finisher, dodge, block/parry, weapons, skills, boss fight, lock-on, map, settings, Play starting straight in the fight, auto-deploy.
+
+## Run, test, deploy
+`python3 build.py && python3 -m http.server -d dist`. Deploy: commit and push `main`. The user uses GitHub Desktop; Claude cannot push.
+
+## Problems
+No full real-browser playtest by Claude. No feet bones. Simple enemy animation. No real PBR textures or HDRI. No LOD or texture compression. Offline caching untested.
+
+## Assets
+- Old notes: the hidden GLB character is CC0 (user supplied)
+- Source and license of the visible hero mesh, its texture and the axe: not recorded
+- Candidates (not yet added): mixamo.com (don't commit raw files publicly), ambientcg.com and polyhaven.com (CC0)
+
+## Latest progress (2026-12-22)
+Startup fix: old title screen markup removed, menu CSS moved to head, single loader added. Needs the user's confirmation on the live site. Next: confirm, then gameplay feedback, then Mixamo hero.
