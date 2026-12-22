@@ -1,4 +1,8 @@
 # Rimfall: continuation file
+
+> Read this document completely before modifying anything. Inspect the repository, understand the current architecture, check the latest Git commit and continue from the current development state. Do not restart or recreate completed work.
+
+See also ASSET_LIBRARY.md, BLENDER_WORKFLOW.md, DEVELOPMENT_SETUP.md.
 **Next Claude:** read this, inspect the repo, continue from "Latest progress". Improve, don't restart. Update this file with every change, in the same delivery.
 
 ## Overview
@@ -29,3 +33,9 @@ No full real-browser playtest by Claude. No feet bones. Simple enemy animation. 
 
 ## Latest progress (2026-12-22)
 Startup fix: old title screen markup removed, menu CSS moved to head, single loader added. Needs the user's confirmation on the live site. Next: confirm, then gameplay feedback, then Mixamo hero.
+
+## Update: Mixamo hero (supersedes earlier hero notes)
+`game/js/04.js` shows a skinned Mixamo character with captured clips and the original Stormbrand greatsword. The old hero stays as a fallback while loading.
+Tested: model and clips render in an isolated harness. Not tested in the full game.
+Open: no walk or idle clip (idle = first frame of the downward attack); tune attack timing and sword grip; user to choose between the two uploaded characters (`character.fbx` in use, `character__1_.fbx` is an armored woman with her own sword).
+Next: get idle/walk/hurt/death clips, then environment textures and HDRI.
