@@ -14,8 +14,8 @@ const gl=new T.GLTFLoader(),load=n=>new Promise((ok,no)=>gl.load('assets/hero/'+
 Promise.all(['body',...names].map(load)).then(([body,...clips])=>{const m=body.scene;hero.add(m);m.updateMatrixWorld(true);
 const find=n=>{let r;m.traverse(o=>{if(!r&&o.isBone&&o.name.endsWith(n))r=o});return r},y=n=>find(n).getWorldPosition(V()).y;
 const k=1.9/(y('HeadTop_End')-y('LeftToe_End'));m.scale.multiplyScalar(k);m.position.y=0;m.updateMatrixWorld(true);m.position.y=-y('LeftToe_End')+.02;
-m.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.material.color.setScalar(1.8);o.material.metalness=.15}});
-mixer=new T.AnimationMixer(m);clips.forEach((g,i)=>{const c=g.animations[0];for(const t of c.tracks)if(t.name.endsWith('Hips.position')){const v=t.values;for(let j=0;j<v.length;j+=3){v[j]=v[0];v[j+2]=v[2]}}
+m.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.visible=!/sword/i.test(o.name);o.material.metalness=.15}});
+mixer=new T.AnimationMixer(m);clips.forEach((g,i)=>{const c=g.animations[0];const B={},K=n=>n.replace(/^mixamorig\d*:?/,'');m.traverse(o=>{if(o.isBone)B[K(o.name)]=o.name});c.tracks=c.tracks.filter(t=>{const[b,q]=t.name.split('.');if(q!='quaternion'||!B[K(b)])return false;t.name=B[K(b)]+'.quaternion';return true});for(const t of c.tracks)if(t.name.endsWith('Hips.position')){const v=t.values;for(let j=0;j<v.length;j+=3){v[j]=v[0];v[j+2]=v[2]}}
 const a=mixer.clipAction(c);a.play();a.setEffectiveWeight(0);A[names[i]]=a;L[names[i]]=c.duration});
 A.idle=mixer.clipAction(A.slash.getClip().clone());A.idle.play();L.idle=L.slash;
 hand=new T.Group();find('RightHand').add(hand);hand.position.set(0,9,3);

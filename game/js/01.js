@@ -466,7 +466,7 @@ const env2=new T.PMREMGenerator(ren).fromScene(es2,.02,1,1000).texture;
 const dot=canvas(64,(x,y)=>{const v=255*Math.max(0,1-Math.hypot(x-32,y-32)/32);return[v,v,v]});
 const fires=[];scene.traverse(o=>{if(o.isPointLight&&o.color.getHex()==0xff7a30){o.userData.base=o.intensity;fires.push(o)}});
 const cloud=(n,o)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));const p=new T.Points(g,new T.PointsMaterial(Object.assign({map:dot,transparent:true,depthWrite:false,blending:T.AdditiveBlending},o)));p.frustumCulled=false;scene.add(p);return p};
-const flame=cloud(fires.length*45,{color:0xff6a18,size:.7,opacity:.55}),ember=cloud(fires.length*14,{color:0xffb050,size:.12});ember.visible=false;
+const flame=cloud(fires.length*45,{color:0xff6a18,size:.7,opacity:.55}),ember=cloud(fires.length*14,{color:0xffb050,size:.12});ember.visible=flame.visible=false;
 function fx(){const t=performance.now()/1000;time.value=t;if(temple){scene.remove(temple);temple=null}
 fires.forEach((l,i)=>l.intensity=l.userData.base*(1.1+.18*Math.sin(t*11+i)+.12*Math.sin(t*23+i*3)));
 for(const[c,n,hg2,w,sp]of[[flame,45,1.1,.28,1.3],[ember,14,3.5,.9,.45]]){const a=c.geometry.attributes.position;for(let i=0;i<a.count;i++){const l=fires[i/n|0],k=(t*sp*(.7+(i%7)*.1)+i*.618)%1,s=w*(c==flame?1-k:k);a.setXYZ(i,l.position.x+Math.sin(i*9+t*3)*s,l.position.y-.9+k*hg2,l.position.z+Math.cos(i*7+t*2.3)*s)}a.needsUpdate=true}

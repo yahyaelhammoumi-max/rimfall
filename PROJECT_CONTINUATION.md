@@ -44,3 +44,8 @@ Next: get idle/walk/hurt/death clips, then environment textures and HDRI.
 - `game/js/05.js`: hides auras, snow, bloom, rage light; boss is now the Mixamo Demon (`assets/villain/demon.glb`, from the user's Sword_And_Shield_Run.fbx: FBX2glTF, 1024px textures). Hero clips are retargeted onto it. Also removed: embers, light shafts, sword lightning and glow.
 - Tested: build passes; Demon poses render in an isolated harness. NOT tested in the full game.
 - Missing clips: real idle, walk, dodge, hit, death, unarmed attacks (currently frozen frame/procedural). No new entrance. `character__1_.fbx` and `moon_lab_4k.hdr` unused.
+
+## Asset swap (2026-12-23, latest)
+- Hero: armored woman (character__1_.fbx) in hero/body.glb; old clips retargeted (rotations only). Arena: `assets/hall.glb` (main-hall.zip, scale 2). Boss greatsword from the Crimson Fiend pack. Code: `js/06.js`.
+- BLOCKED: Jack of Blades (jack-of-blades.zip) is the intended boss but has only 2 joints. User must auto-rig him on mixamo.com; then replace villain/demon.glb. Demon stays until then.
+- Not tested in the full game: sword grip, collisions, camera, performance. Jack of Blades is a Fable character (Microsoft): licence risk for a public repo.
