@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+HANDOVER NOTES (code and docs in this one file; wherever they say index.html, use this file)
+
+===== CONTINUE_PROMPT.md =====
+Continue **Rimfall**, an original browser 3D action-adventure (Norse-flavored; keep its hero, names and art original). I am attaching the project folder.
+
+- Run: open `index.html` (needs internet for Three.js r128 from cdnjs).
+- Stack: plain JavaScript, Three.js, WebAudio. All code is in `index.html`.
+- Sections in order: renderer/lights, textures and materials, world, `rig`/`pose` (models and animation), audio/effects, `spawn`/`damage`/`input` (combat), controls and menus, `update` (player, spear, enemy AI, pickups), `frame` (camera, HUD).
+- Read `PROJECT_STATUS.md` first for what works, what is missing, known risks and next steps; see `DEVELOPMENT_LOG.md` for decisions.
+- Exact next action: play the game in a browser, fix any console errors, then tune combat.
+- Preserve working systems; improve, don't restart. Update all four docs after each milestone.
+
+===== PROJECT_STATUS.md =====
+# Status: first playable build (2026-12-22)
+**Implemented (not yet play-tested):** hero and jointed procedural animation, light/heavy combo, dodge, block/parry, spear throw and recall, finisher, frost burst, lock-on, 3 enemy types in 3 waves, terrain, lake, forest, ruins, breakable pots, 5 rune shards, snow, shadows, fog, synth sound, intro and boss camera, subtitles, menu, pause, quality setting, death/victory, gamepad.
+
+**Incomplete:** post-processing (bloom, AO, depth of field, motion blur), spatial audio, realistic character models, water reflections, LOD, hidden pathways, difficulty setting, menu navigation by pad beyond Start.
+
+**Known risks:** balance and animation untuned; trees and pots have no collision.
+
+**Last successful test:** JavaScript syntax check only (`node --check`).
+
+**Next:** 1) play in a browser and fix console errors 2) tune combat timing 3) add bloom 4) positional audio.
+
+## Expansion 1
+Done: larger world with 5 sites, river, minimap/map/fast travel, 4 weapons (3 from chests), brazier puzzle, jump, day/night, village rain, saved settings, weapon concept sheet (assets/concept-art).
+Not done: character concept art, detailed faces/hair/cloth, swimming, climbing, caves, waterfalls, NPCs, wildlife, music, key remapping, post-processing, streaming/LOD. Pad has no map or weapon switching. Not play-tested.
+Next: browser play test, then NPCs and character art.
+
+## Expansion 2
+Done: village and camp NPCs with routines and dialogue, smith upgrade, birds, deer, cave relic, waterfall, swimming, tower climb, simple music, key remapping, bloom, pad weapon switch and map toggle.
+Still not done: character concept art, realistic faces/hair/cloth, AO, depth of field, motion blur, real reflections, streaming/LOD, asset folders, pad fast travel. Not play-tested in a real browser.
+
+## Browser check
+Title screen renders in headless Chromium (software graphics). Fixed: clipped title and dropdowns, particle memory leak. Gameplay screenshots crashed the test browser (cause unknown), so gameplay is still visually unverified. Next: play on real hardware and check the Console.
+
+## Upgrade 3 (art direction from a user-supplied reference; hero kept original)
+Sky shader, mountain ring, snow terrain with bump maps, guardian colossus and arches, layered armour and fur, husk shields. Velocity-based movement, tree collision. Tabbed settings (localStorage key rimfall2), key/mouse/pad remapping.
+Missing: inventory, AO, depth of field, motion blur, real reflections, AA options, skinned characters.
+
+## Upgrade 4: hero model
+New male hero Torvald Ashmane (`hero.js`, also inlined): skinned lofted body on a bone skeleton with knees, sculpted head, instanced hair/beard/fur, layered armour. Original design (long black hair, braided beard, blue paint). Inspected in still renders front/side/back/face only; animation not visually checked. Enemies/NPCs are still the old models. Next: textures for skin/leather, hand shaping, enemy models.
+
+## Upgrade 5: user-supplied rigged GLB is the playable character
+assets/characters/ holds the CC0 GLB and license; it is embedded as base64 (window.GLB). `buildGlb` parses it (Z-up to Y-up, 18 bones kept), `poseGlb` does procedural idle/walk/run/sprint/jump/land/dodge/attacks/block/hurt. Supersedes hero.js (kept, unused). No foot IK. Enemies/NPCs unchanged.
+
+GLB fixes: elbow, wrist, knee and ankle joints moved to match the mesh; vertex colors treated as sRGB. Not checked in live play.
+
+===== DEVELOPMENT_LOG.md =====
+# Log
+## 2026-12-22
+- Found no existing files; created `index.html` and the four docs.
+- Decisions: single file, no build step; Three.js r128 global build; procedural meshes and canvas textures (no asset downloads); WebAudio oscillators for sound.
+
+## Expansion 1
+Edited index.html. Weapon outlines in `W` drive both 3D models and the concept SVG. Fixed instanced scenery being culled wrongly. Added a stubbed-DOM smoke test run.
+
+## Expansion 2
+Added folk/wildlife/`life()`, `BIND` key remapping, bloom via three r128 example scripts from jsDelivr.
+
+## Upgrade 3 (art direction from a user-supplied reference; hero kept original)
+Sky shader, mountain ring, snow terrain with bump maps, guardian colossus and arches, layered armour and fur, husk shields. Velocity-based movement, tree collision. Tabbed settings (localStorage key rimfall2), key/mouse/pad remapping.
+Missing: inventory, AO, depth of field, motion blur, real reflections, AA options, skinned characters.
+
+## Upgrade 4: hero model
+New male hero Torvald Ashmane (`hero.js`, also inlined): skinned lofted body on a bone skeleton with knees, sculpted head, instanced hair/beard/fur, layered armour. Original design (long black hair, braided beard, blue paint). Inspected in still renders front/side/back/face only; animation not visually checked. Enemies/NPCs are still the old models. Next: textures for skin/leather, hand shaping, enemy models.
+
+## Upgrade 5: user-supplied rigged GLB is the playable character
+assets/characters/ holds the CC0 GLB and license; it is embedded as base64 (window.GLB). `buildGlb` parses it (Z-up to Y-up, 18 bones kept), `poseGlb` does procedural idle/walk/run/sprint/jump/land/dodge/attacks/block/hurt. Supersedes hero.js (kept, unused). No foot IK. Enemies/NPCs unchanged.
+
+===== README.md =====
+# Rimfall
+Original Norse-flavored 3D action game in one file (`index.html`).
+
+**Run:** open `index.html` in Chrome, Edge or Firefox with internet access (Three.js r128 and fonts load from CDNs). Or `python3 -m http.server` here and visit http://localhost:8000.
+
+Controls are listed on the title screen.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimfall</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600&family=Alegreya:wght@400;700&display=swap');
+body{margin:0;overflow:hidden;background:#121b24;color:#e8edf0;font:16px Alegreya,serif}
+#hud{position:fixed;left:20px;top:20px;width:260px;text-shadow:0 1px 3px #000}
+.bar{height:9px;background:#0008;margin:5px 0}.bar i{display:block;height:100%;background:#b8433a}
+#st{background:#d6b25e}#rg{background:#6fc3df}#boss{position:fixed;bottom:64px;left:20%;width:60%;text-align:center;display:none}
+#sub{position:fixed;bottom:22px;width:100%;text-align:center;font-size:19px;text-shadow:0 1px 4px #000}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe center;padding:16px 8vw;z-index:2;background:linear-gradient(90deg,#0b121aee,#0b121a22)}
+h1{font:600 72px 'Cormorant SC',serif;margin:0}
+button,select{font:700 17px Alegreya,serif;background:#1d2b38;color:#e8edf0;border:1px solid #d6b25e;padding:9px 20px;margin:5px 0;width:220px;cursor:pointer}
+p{max-width:46ch;line-height:1.5}
+#mm{position:fixed;right:12px;top:12px;border:1px solid #d6b25e}#mm.big{left:50%;top:50%;right:auto;transform:translate(-50%,-50%);width:min(90vw,85vh)}label{display:inline-block;margin-right:14px}label select{width:120px;padding:6px}#menu{overflow:auto}#menu>*{flex-shrink:0}h1{line-height:1.1}
+#menu{background:linear-gradient(90deg,#07090cf2,#07090c99)}h1,#boss,#quest{font-family:'Cormorant SC',serif;color:#e6cf9a}
+#panel{display:flex;gap:10px;max-width:760px;background:#0c1016e6;border:1px solid #8a6a35;padding:10px;margin:8px 0;flex-wrap:wrap}#tabs{display:flex;flex-direction:column}#tabs button{width:160px;text-align:left;border-color:#0000;background:none;margin:0}#tabs button.on{border-color:#d6b25e;background:linear-gradient(90deg,#6a4a22,#0000)}
+#panel>div:last-child{flex:1;min-width:280px}#opts{width:100%;max-height:260px;overflow:auto}#opts label{display:flex;align-items:center;gap:8px;border-bottom:1px solid #ffffff18;padding:3px}#opts span{flex:1}#opts label select,#opts input{width:170px;margin:0;accent-color:#d6b25e}#opts b{width:36px}#opts button{width:250px;margin:2px;font-size:14px}
+button{border-color:#8a6a35;background:#161b22}#hud{border-left:3px solid #d6b25e;padding:8px 12px;background:linear-gradient(90deg,#000a,#0000)}.bar{border:1px solid #8a6a35}
+#quest{position:fixed;right:12px;top:165px;text-align:right;text-shadow:0 1px 4px #000;font-size:18px}#vig{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 180px #000c}
+</style></head><body>
+<div id="vig"></div><div id="quest"></div><div id="hud">Torvald Ashmane<div class="bar"><i id="hp"></i></div><div class="bar"><i id="st"></i></div><div class="bar"><i id="rg"></i></div><span id="info"></span></div>
+<div id="boss">The Hollow Jarl<div class="bar"><i id="bh"></i></div></div><div id="sub"></div>
+<canvas id="mm" width="140" height="140"></canvas><div id="menu"><h1 id="title">Rimfall</h1><p id="msg">The Jarl stole the valley’s summer. Break his husks, then break him.</p>
+<button id="go">Begin</button><details><summary>Weapon concept art</summary><svg style="width:100%;max-width:700px;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="#e8edf0" font-family="serif" xmlns:c2pa="http://c2pa.org/manifest"><rect width="800" height="420" fill="#14222e"/><rect x="96" y="160" width="8" height="180" fill="#4a3527"/><polygon points="100,89.0 114.4,147.5 106.3,170 93.7,170 85.6,147.5" fill="#aeb9c2" stroke="#87d0ff" stroke-width="3"/><path d="M100 155v-12m0-12v-12" stroke="#87d0ff" stroke-width="4"/><rect x="165" y="80" width="5" height="90" fill="#aeb9c2"/><text x="100" y="380" text-anchor="middle">Rimfang spear</text><rect x="296" y="160" width="8" height="180" fill="#4a3527"/><polygon points="304.5,170 349.5,188.0 364.8,147.5 349.5,107.0 304.5,129.5 277.5,116.0 283.8,152.0" fill="#aeb9c2" stroke="#ffa550" stroke-width="3"/><path d="M300 155v-12m0-12v-12" stroke="#ffa550" stroke-width="4"/><rect x="365" y="80" width="5" height="90" fill="#aeb9c2"/><text x="300" y="380" text-anchor="middle">Thawbreaker axe</text><rect x="496" y="160" width="8" height="180" fill="#4a3527"/><polygon points="459.5,170 540.5,170 549.5,159.2 549.5,132.2 540.5,121.4 459.5,121.4 450.5,132.2 450.5,159.2" fill="#aeb9c2" stroke="#a0ffa0" stroke-width="3"/><path d="M500 155v-12m0-12v-12" stroke="#a0ffa0" stroke-width="4"/><rect x="565" y="80" width="30" height="90" fill="#aeb9c2"/><text x="500" y="380" text-anchor="middle">Barrow hammer</text><rect x="696" y="160" width="8" height="180" fill="#4a3527"/><polygon points="692.8,170 709.0,170 718.0,120.5 701.8,75.5 698.2,116.0" fill="#aeb9c2" stroke="#cf98ff" stroke-width="3"/><path d="M700 155v-12m0-12v-12" stroke="#cf98ff" stroke-width="4"/><rect x="765" y="80" width="5" height="90" fill="#aeb9c2"/><text x="700" y="380" text-anchor="middle">Twin frost blades</text><text x="20" y="30">Front views, with side profiles to the right</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphZmZiMzE1OC0xNTE4LTRhYmQtOWEyYi05ZTIwMDAwN2I5MWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGBqU5fy0ziHcLl6MoHLtqgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkZmIyMjViZi0wYWZmLTQ4ODQtODcyOS0wNmEyZGM0MzRiYzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNocNctwVAv1BWkIPc5IKndigAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLMYxqmdEc1P3v7/dkVJSX4im2v/Zo4F1fU3Yb/7MVk+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMey/JJ+l8760UjDd8NeFxcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJj8LyMDAFuoDPXuwRJHul9h9BkUz1nxT4zHTg76Z1qFZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQcsZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFmZmIzMTU4LTE1MTgtNGFiZC05YTJiLTllMjAwMDA3YjkxZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM4ODhlMDBlLTlmZTItNDMwNS05MTk4LWI1MWJlNGZhNjFjOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAsxjGqZ0RzU/e/v92RUlJfiKba/9mjgXV9Tdhv/sxWT6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggFqVFZC+8mlXIrV9Vi5RuaqOBxfN5MKcH0ay67uGBucWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFlYG9CEGnWGd1b52HKrONxOdAwRaYDxwuHlh9td1jXl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQN5RhqF5Kpm/Nlte6cKw/wAIB1yDWLv3gaol54oP1xyUl/E3ZShtzgLPAixMBJS4saKO0Mvnzwp9CLHi5IWy7AQ=</c2pa:manifest></metadata></svg></details><div id="panel"><div id="tabs"></div><div><div id="opts"></div><button id="save">Apply and save</button> <button id="reset">Reset to default</button></div></div>
+<p>WASD move, Shift run, mouse look, left/right click light and heavy, Space dodge, Q block (tap late to parry), F throw or recall spear, E finisher, R frost burst, Tab lock on, Esc pause, C jump, M map, X walk, G or 1–4 weapons. All remappable.<br>Pad: sticks, X light, Y heavy, A dodge, LB block, RB throw, B finisher, RT burst.</p></div>
+<script>self.A={}</script>
+<script src="assets/519e54abc1.js"></script>
+<script src="js/00.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="assets/0977ec8223.js"></script>
+<script src="assets/b65b506318.js"></script>
+<script src="assets/13da5ddcc8.js"></script>
+<script src="assets/8de7152d96.js"></script>
+<script src="assets/e5925f5a6f.js"></script>
+<script src="assets/5bb05f77c1.js"></script>
+<script src="assets/02f045ffe9.js"></script>
+<script src="assets/fc94070525.js"></script>
+<script src="assets/8817df45ad.js"></script>
+<script src="js/01.js"></script><script src="js/02.js"></script>
+<script src="js/03.js"></script>
+<link rel="manifest" href="manifest.json">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
