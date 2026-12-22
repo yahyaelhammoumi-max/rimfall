@@ -39,3 +39,8 @@ Startup fix: old title screen markup removed, menu CSS moved to head, single loa
 Tested: model and clips render in an isolated harness. Not tested in the full game.
 Open: no walk or idle clip (idle = first frame of the downward attack); tune attack timing and sword grip; user to choose between the two uploaded characters (`character.fbx` in use, `character__1_.fbx` is an armored woman with her own sword).
 Next: get idle/walk/hurt/death clips, then environment textures and HDRI.
+
+## Visual cleanup + Demon boss (2026-12-23, latest)
+- `game/js/05.js`: hides auras, snow, bloom, rage light; boss is now the Mixamo Demon (`assets/villain/demon.glb`, from the user's Sword_And_Shield_Run.fbx: FBX2glTF, 1024px textures). Hero clips are retargeted onto it. Also removed: embers, light shafts, sword lightning and glow.
+- Tested: build passes; Demon poses render in an isolated harness. NOT tested in the full game.
+- Missing clips: real idle, walk, dodge, hit, death, unarmed attacks (currently frozen frame/procedural). No new entrance. `character__1_.fbx` and `moon_lab_4k.hdr` unused.

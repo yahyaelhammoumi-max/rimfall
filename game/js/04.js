@@ -4,7 +4,7 @@ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:.9,ro
 add=(g,m,x=0,y=0,z=0,rz=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.z=rz;o.castShadow=true;sword.add(o);return o};
 const s=new T.Shape([[-.07,.16],[-.095,.9],[-.06,1.18],[0,1.4],[.06,1.18],[.095,.9],[.07,.16]].map(p=>new T.Vector2(...p)));
 const blade=new T.ExtrudeGeometry(s,{depth:.012,bevelThickness:.008,bevelSize:.014,bevelSegments:1});blade.translate(0,0,-.006);
-add(blade,M(0x4f9fc8,{emissive:0x1a78c8,emissiveIntensity:.5,metalness:.6,roughness:.18}));
+add(blade,M(0x9aa4ad,{metalness:.6,roughness:.18}));
 for(const d of[-1,1]){add(new T.ConeGeometry(.04,.24,8),gold,d*.13,.17,0,-d*1.95);add(new T.ConeGeometry(.02,.13,6),gold,d*.07,.23,0,-d*.5)}
 add(new T.OctahedronGeometry(.065),gold,0,.15);add(new T.CylinderGeometry(.027,.03,.28,10),M(0x20242c,{roughness:.6}),0,-.01);add(new T.OctahedronGeometry(.055),gold,0,-.18);
 const zg=new T.BufferGeometry(),zp=new Float32Array(72);zg.setAttribute('position',new T.BufferAttribute(zp,3));
@@ -35,5 +35,5 @@ if(P.act=='dodge')swing('run',0,.5,.9);if(jy>.05&&!P.act)swing('jump',.3,.45,.6)
 if(!P.act&&m>0)hero.rotation.y=rel*m;
 const f=1-Math.exp(-dt*(P.act?22:11));let sum=0;for(const n in A){W[n]=(W[n]||0)+((goal[n]||0)-(W[n]||0))*f;sum+=W[n]}
 for(const n in A){if(n in time)A[n].time=Math.min(time[n],L[n]-.001);A[n].setEffectiveWeight(W[n]/(sum||1))}mixer.update(0);
-if(weapon==0){if(zap.parent!=P.rig.w)P.rig.w.add(zap);for(let i=0;i<24;i+=2){const h=.2+Math.random()*1.1,x=(Math.random()-.5)*.2;zp.set([x,h,.02,x+(Math.random()-.5)*.14,h+Math.random()*.12,.02],i*3)}zg.attributes.position.needsUpdate=true}else if(zap.parent)zap.parent.remove(zap)};
+if(0){if(zap.parent!=P.rig.w)P.rig.w.add(zap);for(let i=0;i<24;i+=2){const h=.2+Math.random()*1.1,x=(Math.random()-.5)*.2;zp.set([x,h,.02,x+(Math.random()-.5)*.14,h+Math.random()*.12,.02],i*3)}zg.attributes.position.needsUpdate=true}else if(zap.parent)zap.parent.remove(zap)};
 }
