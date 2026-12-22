@@ -2,14 +2,26 @@ name: Deploy game
 on:
   push: {branches: [main]}
   workflow_dispatch:
-permissions: {contents: read, pages: write, id-token: write}
-concurrency: {group: pages, cancel-in-progress: true}
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: false}
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack uploaded update zips
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          [ ${#zips[@]} -eq 0 ] && exit 0
+          for z in "${zips[@]}"; do unzip -o "$z" -x '.github/*' || [ $? -eq 11 ]; rm "$z"; done
+          python3 build.py
+          git config user.name "update-bot"
+          git config user.email "update-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply uploaded update"
+          git push
       - run: python3 build.py
       - uses: actions/upload-pages-artifact@v3
         with: {path: dist}

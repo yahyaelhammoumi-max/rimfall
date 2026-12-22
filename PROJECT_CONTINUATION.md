@@ -17,7 +17,7 @@ Plain JavaScript, Three.js r128 (cdnjs + jsDelivr), WebGL, WebAudio. No physics 
 Combo/heavy/finisher, dodge, block/parry, weapons, skills, boss fight, lock-on, map, settings, Play starting straight in the fight, auto-deploy.
 
 ## Run, test, deploy
-`python3 build.py && python3 -m http.server -d dist`. Deploy: commit and push `main`. The user uses GitHub Desktop; Claude cannot push.
+`python3 build.py && python3 -m http.server -d dist`. Deploy: the user uploads an update zip (paths relative to the repo root, no .github files) to the repo on github.com; the workflow unpacks, checks and publishes it. Claude cannot push.
 
 ## Problems
 No full real-browser playtest by Claude. No feet bones. Simple enemy animation. No real PBR textures or HDRI. No LOD or texture compression. Offline caching untested.
