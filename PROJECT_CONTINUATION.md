@@ -55,3 +55,6 @@ Next: get idle/walk/hurt/death clips, then environment textures and HDRI.
 
 ## Villain swap (2026-12-24)
 - Boss: villain/maria.glb (Maria_WProp, own sword hidden, holds Crimson greatsword), all clips retargeted. Hero reverted to the 796cb4c male body because Maria cannot be both. Jack still needs rigging.
+
+## Cache fix (2026-12-24)
+- User saw the old hall error because sw.js was cache-first and hall.glb had no version. sw.js is now network-first; hall URL is ?v=2. Awaiting user confirmation.

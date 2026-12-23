@@ -1,6 +1,6 @@
 /* Main Hall arena + boss greatsword */
 {const gl=new T.GLTFLoader(),S_=2,cell=new Set(),key=(x,z)=>Math.round(x*2)+','+Math.round(z*2);let hall,last=new Map();
-gl.load('assets/hall.glb',g=>{hall=g.scene;hall.scale.setScalar(S_);hall.updateMatrixWorld(true);
+gl.load('assets/hall.glb?v=2',g=>{hall=g.scene;hall.scale.setScalar(S_);hall.updateMatrixWorld(true);
 for(const o of scene.children)if((o.isMesh||o.isGroup||o.isPoints||o.isLineSegments)&&o!=P.rig.g&&!foes.some(e=>e.rig.g==o)&&o.frustumCulled!==false&&o!=ring)o.visible=false;
 const v=V();hall.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=true;const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);if(v.y>.7&&v.y<2.2)cell.add(key(v.x,v.z))}});
 scene.add(hall,new T.HemisphereLight(0xcfd8ff,0x3a2a1c,.7));for(const z of[-9,9]){const l=new T.PointLight(0xffc58a,1.2,30);l.position.set(0,9,z);scene.add(l)}
