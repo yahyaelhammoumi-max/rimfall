@@ -49,3 +49,6 @@ Next: get idle/walk/hurt/death clips, then environment textures and HDRI.
 - Hero: armored woman (character__1_.fbx) in hero/body.glb; old clips retargeted (rotations only). Arena: `assets/hall.glb` (main-hall.zip, scale 2). Boss greatsword from the Crimson Fiend pack. Code: `js/06.js`.
 - BLOCKED: Jack of Blades (jack-of-blades.zip) is the intended boss but has only 2 joints. User must auto-rig him on mixamo.com; then replace villain/demon.glb. Demon stays until then.
 - Not tested in the full game: sword grip, collisions, camera, performance. Jack of Blades is a Fable character (Microsoft): licence risk for a public repo.
+
+## Crash fix (2026-12-24)
+- hall.glb meshes were SkinnedMesh without skin data (error every frame). Stripped skins, 512px textures, simplified. Headless tab still crashes after pressing Play; unconfirmed whether that is only the test renderer.
