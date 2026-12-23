@@ -52,3 +52,6 @@ Next: get idle/walk/hurt/death clips, then environment textures and HDRI.
 
 ## Crash fix (2026-12-24)
 - hall.glb meshes were SkinnedMesh without skin data (error every frame). Stripped skins, 512px textures, simplified. Headless tab still crashes after pressing Play; unconfirmed whether that is only the test renderer.
+
+## Villain swap (2026-12-24)
+- Boss: villain/maria.glb (Maria_WProp, own sword hidden, holds Crimson greatsword), all clips retargeted. Hero reverted to the 796cb4c male body because Maria cannot be both. Jack still needs rigging.

@@ -3,14 +3,12 @@
 ring.material.blending=T.NormalBlending;ring.material.color.set(0x5a1a10);core.color.set(0xffd2b0);core.distance=.01;
 if(comp)comp.passes.forEach(p=>{if(p.strength!==undefined)p.enabled=false});
 const V_=new T.Group(),body=new T.Group(),A={},W={};let mix,spine,last=0,ph=0;
-const gl=new T.GLTFLoader(),load=u=>new Promise((ok,no)=>gl.load(u,ok,undefined,no)),key=n=>n.replace(/^mixamorig\d*:?/,''),names=['slash','jump','kick','block'];
-Promise.all(['villain/demon',...names.map(n=>'hero/'+n)].map(n=>load('assets/'+n+'.glb?v=1'))).then(([d,...clips])=>{
-const m=d.scene,bones={};m.traverse(o=>{if(o.isBone)bones[key(o.name)]=o;if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.material.metalness=.2;o.material.roughness=.65;o.material.emissive.set(0)}});
+const gl=new T.GLTFLoader(),load=u=>new Promise((ok,no)=>gl.load(u,ok,undefined,no)),key=n=>n.replace(/^mixamorig\d*:?/,''),names=['slash','jump','kick','block','run'];
+Promise.all(['villain/maria',...names.map(n=>'hero/'+n)].map(n=>load('assets/'+n+'.glb?v=1'))).then(([d,...clips])=>{
+const m=d.scene,bones={};m.traverse(o=>{if(o.isBone)bones[key(o.name)]=o;if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.material.metalness=.2;o.material.roughness=.65;o.material.emissive.set(0);o.visible=!/sword/i.test(o.name)}});
 mix=new T.AnimationMixer(m);
-const own=d.animations.reduce((a,b)=>b.duration>a.duration?b:a);
+
 const add=(n,c)=>{A[n]=mix.clipAction(c);A[n].play();A[n].setEffectiveWeight(0)};
-for(const t of own.tracks)if(/Hips\.position$/.test(t.name))for(let j=0,v=t.values;j<v.length;j+=3){v[j]=v[0];v[j+2]=v[2]}
-add('run',own);
 names.forEach((n,i)=>{const tr=[];for(const t of clips[i].animations[0].tracks){const[b,p]=t.name.split('.'),o=bones[key(b)];if(o&&p=='quaternion'){const c=t.clone();c.name=o.name+'.quaternion';tr.push(c)}}add(n,new T.AnimationClip(n,-1,tr))});
 const c=A.slash.getClip().clone();c.name='idle';add('idle',c);
 A.run.setEffectiveWeight(1);mix.update(0);m.updateMatrixWorld(true);
